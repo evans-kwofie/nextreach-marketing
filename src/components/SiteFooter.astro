@@ -1,0 +1,16 @@
+---
+const links = [
+  { label: 'Features', href: '/#capabilities' },
+  { label: 'Pricing',  href: '/pricing' },
+  { label: 'Blog',     href: '/blog' },
+  { label: 'Privacy',  href: '/privacy' },
+];
+---
+
+<footer class="site-footer">
+  <a href="/" class="foot-brand">next<em>reach</em></a>
+  <div class="foot-links">
+    {links.map(l => <a href={l.href} class="foot-link">{l.label}</a>)}
+  </div>
+  <span class="foot-copy">© {new Date().getFullYear()} nextreach</span>
+</footer>

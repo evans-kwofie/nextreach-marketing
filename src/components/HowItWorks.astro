@@ -1,0 +1,137 @@
+---
+---
+
+<section class="hiw" id="how-it-works">
+  <div class="hiw-inner">
+    <p class="section-label reveal">How it works</p>
+    <div class="hiw-grid">
+
+      <!-- Step 1: Find leads -->
+      <div class="hiw-card reveal rd1">
+        <div class="hiw-visual">
+          <div class="hiw-ghost"></div>
+
+          <!-- Multi-source signal card -->
+          <div class="mini-signal">
+            <div class="ms-sources">
+              <span class="ms-src-badge ms-src-reddit">r/SaaS</span>
+              <span class="ms-src-badge ms-src-ph">Product Hunt</span>
+              <span class="ms-src-badge ms-src-g2">G2</span>
+              <span class="ms-src-badge ms-src-dir">Directories</span>
+            </div>
+            <div class="ms-title-t">"We need cold email that writes itself"</div>
+            <div class="ms-body-t">3-person founding team, no SDR budget. Anyone found something that actually works?</div>
+            <span class="ms-score">92% intent match</span>
+          </div>
+        </div>
+        <div class="hiw-body">
+          <div class="hiw-step">01 · Find leads</div>
+          <div class="hiw-title">Signals across Reddit, G2, ProductHunt &amp; directories</div>
+          <div class="hiw-desc">nextreach monitors where your buyers actually talk — subreddits, review sites, directories, and launch pages. No cold lists, just people describing their pain right now.</div>
+        </div>
+      </div>
+
+      <!-- Step 2: AI writes -->
+      <div class="hiw-card reveal rd2">
+        <div class="hiw-visual">
+          <div class="hiw-ghost" style="background:rgba(240,253,244,.7);border-color:rgba(22,163,74,.12);"></div>
+          <div class="mini-draft">
+            <div class="md-badge">✦ AI Draft</div>
+            <div class="md-subject">Quick question about Folio</div>
+            <div class="md-body">Hey Marcus — saw Folio <span class="md-hi">just closed seed</span> and growing fast. I help <span class="md-hi">SaaS founders</span> set up outbound that...</div>
+            <div class="md-cta">
+              <span class="md-approve">✓ Approve &amp; Send</span>
+              <span class="md-skip">Skip →</span>
+            </div>
+          </div>
+        </div>
+        <div class="hiw-body">
+          <div class="hiw-step">02 · AI writes</div>
+          <div class="hiw-title">Personalised emails in seconds</div>
+          <div class="hiw-desc">Every draft pulls real company data — funding rounds, team growth, recent news. Reference what they actually care about, not just their job title.</div>
+        </div>
+      </div>
+
+      <!-- Step 3: Track & notify -->
+      <div class="hiw-card reveal rd3">
+        <div class="hiw-visual">
+          <div class="hiw-ghost"></div>
+
+          <!-- Stacked notification cards -->
+          <div class="notif-stack">
+            <div class="notif-card notif-reply">
+              <div class="notif-icon notif-icon-email">✉</div>
+              <div class="notif-body">
+                <div class="notif-title">Sarah Chen replied</div>
+                <div class="notif-sub">Re: Quick question about Meridian</div>
+              </div>
+              <div class="notif-time">now</div>
+            </div>
+            <div class="notif-card notif-slack">
+              <div class="notif-icon notif-icon-slack">#</div>
+              <div class="notif-body">
+                <div class="notif-title">Slack · #replies</div>
+                <div class="notif-sub">Sarah Chen replied to your outreach</div>
+              </div>
+              <div class="notif-time">now</div>
+            </div>
+            <div class="notif-card notif-push">
+              <div class="notif-icon notif-icon-push">🔔</div>
+              <div class="notif-body">
+                <div class="notif-title">Push · nextreach</div>
+                <div class="notif-sub">New reply from Meridian SaaS</div>
+              </div>
+              <div class="notif-time">now</div>
+            </div>
+          </div>
+        </div>
+        <div class="hiw-body">
+          <div class="hiw-step">03 · Get notified</div>
+          <div class="hiw-title">Real-time via push, Slack &amp; WhatsApp</div>
+          <div class="hiw-desc">The moment someone opens, clicks, or replies — you know. Alerts reach you wherever you are: push notification, Slack message, or WhatsApp.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .hiw-ghost {
+    position: absolute;
+    left: 20px; right: 20px; bottom: 88px; height: 72px;
+    background: rgba(255,255,255,.55);
+    border: 1px solid rgba(0,0,0,.07);
+    border-radius: 12px;
+  }
+
+  /* Source badges */
+  .ms-sources { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .ms-src-badge {
+    font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 100px;
+  }
+  .ms-src-reddit { background: rgba(255,69,0,.1); color: #c2410c; }
+  .ms-src-ph     { background: rgba(220,38,38,.08); color: #b91c1c; }
+  .ms-src-g2     { background: rgba(22,163,74,.1); color: #15803d; }
+  .ms-src-dir    { background: rgba(0,0,0,.06); color: #52525b; }
+
+  /* Notification stack */
+  .notif-stack { display: flex; flex-direction: column; gap: 6px; position: relative; z-index: 1; }
+  .notif-card {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 9px 12px;
+  }
+  .notif-icon {
+    width: 26px; height: 26px; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; flex-shrink: 0; font-weight: 700;
+  }
+  .notif-icon-email { background: rgba(22,163,74,.1); color: #16A34A; }
+  .notif-icon-slack { background: rgba(74,21,75,.1); color: #6b21a8; font-family: monospace; }
+  .notif-icon-push  { background: rgba(0,0,0,.05); }
+  .notif-body { flex: 1; min-width: 0; }
+  .notif-title { font-size: 11.5px; font-weight: 700; color: var(--fg); }
+  .notif-sub   { font-size: 10.5px; color: var(--subtle); margin-top: 1px; }
+  .notif-time  { font-size: 10px; color: var(--subtle); flex-shrink: 0; }
+</style>

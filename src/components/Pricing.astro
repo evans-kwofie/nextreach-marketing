@@ -1,0 +1,175 @@
+---
+const plans = [
+  {
+    name: 'Free',
+    price: '$0',
+    cadence: 'forever',
+    desc: 'For founders exploring cold outreach.',
+    cta: 'Get started free',
+    ctaStyle: 'ghost',
+    features: [
+      '50 emails per month',
+      '1 active campaign',
+      'Reddit signals (3 subreddits)',
+      'AI draft previews',
+      'Basic analytics',
+      'Community support',
+    ],
+  },
+  {
+    name: 'Starter',
+    price: '$49',
+    cadence: 'per month',
+    desc: 'For solo founders doing serious outbound.',
+    cta: 'Start with Starter',
+    ctaStyle: 'fill',
+    popular: true,
+    features: [
+      '1,000 emails per month',
+      '10 active campaigns',
+      'All signal sources (Reddit, G2, ProductHunt, directories)',
+      'Unlimited AI drafts + 1-click approve',
+      'Slack alerts',
+      'Full analytics + AI insights',
+      'Email support',
+    ],
+  },
+  {
+    name: 'Growth',
+    price: '$99',
+    cadence: 'per month',
+    desc: 'For teams scaling outreach across channels.',
+    cta: 'Start with Growth',
+    ctaStyle: 'ghost',
+    features: [
+      'Unlimited emails',
+      'Unlimited campaigns',
+      'All signals + LinkedIn outreach',
+      'Push notifications + WhatsApp + Slack',
+      'Advanced analytics + A/B testing',
+      'Up to 3 team members',
+      'Priority support',
+    ],
+  },
+];
+---
+
+<section class="pricing" id="pricing">
+  <div class="pricing-inner">
+    <p class="section-label reveal">Pricing</p>
+    <h2 class="pricing-h2 reveal rd1">Start free.<br />Scale when you're ready.</h2>
+    <p class="pricing-sub reveal rd2">No contracts. Cancel anytime. All paid plans include a 14-day free trial.</p>
+
+    <div class="plans-grid reveal rd2">
+      {plans.map(plan => (
+        <div class={`plan-card ${plan.popular ? 'plan-popular' : ''}`}>
+          {plan.popular && <div class="plan-badge">Most popular</div>}
+
+          <div class="plan-top">
+            <div class="plan-name">{plan.name}</div>
+            <div class="plan-price">
+              <span class="plan-amount">{plan.price}</span>
+              <span class="plan-cadence">{plan.cadence}</span>
+            </div>
+            <div class="plan-desc">{plan.desc}</div>
+          </div>
+
+          <a
+            href="https://app.nextreach.io/signup"
+            class={`plan-cta ${plan.ctaStyle === 'fill' ? 'plan-cta-fill' : 'plan-cta-ghost'}`}
+          >
+            {plan.cta} →
+          </a>
+
+          <ul class="plan-features">
+            {plan.features.map(f => (
+              <li class="plan-feature">
+                <span class="pf-check">✓</span>
+                {f}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing { padding: 100px 48px; background: var(--section-gray); border-top: 1px solid var(--border); }
+  .pricing-inner { max-width: 1140px; margin: 0 auto; }
+  .pricing-h2 { font-size: clamp(32px,3.8vw,52px); font-weight: 900; letter-spacing: -2px; line-height: 1.08; color: var(--fg); margin-bottom: 0; }
+  .pricing-sub { margin-top: 16px; font-size: 16px; color: var(--muted); max-width: 480px; }
+
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+    margin-top: 52px;
+    align-items: start;
+  }
+
+  .plan-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .plan-popular {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+
+  .plan-badge {
+    position: absolute;
+    top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px; font-weight: 800;
+    padding: 4px 14px; border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .plan-name { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--subtle); margin-bottom: 8px; }
+
+  .plan-price {
+    display: flex; align-items: baseline; gap: 6px;
+  }
+  .plan-amount { font-size: 44px; font-weight: 900; letter-spacing: -2px; color: var(--fg); line-height: 1; }
+  .plan-cadence { font-size: 14px; color: var(--muted); }
+
+  .plan-desc { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-top: 4px; }
+
+  .plan-cta {
+    display: block; text-align: center;
+    font-size: 14px; font-weight: 800;
+    text-decoration: none; padding: 12px 20px; border-radius: 100px;
+    transition: opacity .15s, transform .1s;
+  }
+  .plan-cta:hover { opacity: .85; transform: translateY(-1px); }
+
+  .plan-cta-fill { background: var(--accent); color: #fff; }
+  .plan-cta-ghost { border: 1.5px solid var(--border); color: var(--fg); }
+  .plan-cta-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .plan-feature {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 13.5px; color: var(--muted); line-height: 1.4;
+  }
+  .pf-check {
+    font-size: 11px; font-weight: 900; color: var(--accent);
+    flex-shrink: 0; margin-top: 2px;
+  }
+
+  @media (max-width: 768px) {
+    .pricing { padding: 60px 20px; }
+    .plans-grid { grid-template-columns: 1fr; max-width: 440px; margin-inline: auto; }
+  }
+</style>

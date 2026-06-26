@@ -1,0 +1,55 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Nav from '~/components/Nav.astro';
+import Hero from '~/components/Hero.astro';
+import HowItWorks from '~/components/HowItWorks.astro';
+import FeatureSpotlight from '~/components/FeatureSpotlight.astro';
+import Capabilities from '~/components/Capabilities.astro';
+import ReplaceStrip from '~/components/ReplaceStrip.astro';
+import Pricing from '~/components/Pricing.astro';
+import FAQ from '~/components/FAQ.astro';
+import CtaSection from '~/components/CtaSection.astro';
+import SiteFooter from '~/components/SiteFooter.astro';
+---
+
+<BaseLayout>
+  <Nav />
+  <Hero />
+  <HowItWorks />
+  <FeatureSpotlight />
+  <Capabilities />
+  <ReplaceStrip />
+  <Pricing />
+  <FAQ />
+  <CtaSection />
+  <SiteFooter />
+</BaseLayout>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+  );
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"], a[href^="/#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const hash = link.getAttribute('href')!.replace(/^\//, '');
+      const target = document.querySelector(hash);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>

@@ -1,0 +1,103 @@
+---
+const faqs = [
+  {
+    q: 'How is nextreach different from Instantly or Lemlist?',
+    a: "Instantly and Lemlist are bulk email senders — you import a list and blast. nextreach is different: it finds leads from warm signals (Reddit threads, G2 reviews, ProductHunt launches), writes AI emails that reference real company context, and alerts you the moment someone replies. It replaces the full stack, not just the sending layer.",
+  },
+  {
+    q: 'Do I need to verify my email domain?',
+    a: "Yes — you connect your own domain (Gmail, Google Workspace, or custom SMTP). nextreach walks you through SPF, DKIM, and DMARC setup in under 10 minutes. This keeps your deliverability high and your emails out of spam.",
+  },
+  {
+    q: 'How does the AI personalisation actually work?',
+    a: "When nextreach finds a lead, it automatically researches the company — pulling recent funding announcements, product launches, team changes, and public signals. The AI uses this to write a first line that's specific to that person, not a generic template. You can edit before approving or just hit send.",
+  },
+  {
+    q: 'Can I use my existing Gmail or Outlook account?',
+    a: "Yes. nextreach connects via OAuth to Gmail and Google Workspace, and via IMAP/SMTP for Outlook and custom domains. You send from your own address — nextreach never uses a shared sending pool.",
+  },
+  {
+    q: 'What happens when I hit my monthly email limit?',
+    a: "You can upgrade at any time or wait for the limit to reset. We'll notify you at 80% and 100% of your limit so there are no surprises. Campaigns pause automatically rather than failing silently.",
+  },
+  {
+    q: 'Is there a setup fee or annual contract?',
+    a: "No setup fee, no contract. All plans are month-to-month. You can cancel, pause, or upgrade at any time from your settings. If you'd prefer annual billing, it's 2 months free — reach out and we'll set it up.",
+  },
+  {
+    q: 'How do push notifications and WhatsApp alerts work?',
+    a: "On the Growth plan, you can enable push notifications via the nextreach web app (no native app needed — it uses the browser Push API), and WhatsApp alerts via a linked WhatsApp Business number. Slack works via a simple OAuth install into any channel.",
+  },
+];
+---
+
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="faq-left reveal">
+      <p class="section-label">FAQ</p>
+      <h2 class="faq-h2">Questions<br />founders ask</h2>
+      <p class="faq-sub">Anything else? <a href="mailto:hello@nextreach.io" class="faq-link">Email us</a></p>
+    </div>
+
+    <div class="faq-list">
+      {faqs.map((item, i) => (
+        <details class={`faq-item reveal rd${Math.min(i + 1, 4)}`}>
+          <summary class="faq-q">
+            <span>{item.q}</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-a">{item.a}</div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { padding: 100px 48px; background: var(--bg); border-top: 1px solid var(--border); }
+  .faq-inner { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 280px 1fr; gap: 80px; align-items: start; }
+
+  .faq-h2 { font-size: clamp(28px,3vw,42px); font-weight: 900; letter-spacing: -1.5px; line-height: 1.1; color: var(--fg); margin-top: 12px; }
+  .faq-sub { margin-top: 16px; font-size: 14px; color: var(--muted); }
+  .faq-link { color: var(--accent); text-decoration: none; font-weight: 700; }
+  .faq-link:hover { text-decoration: underline; }
+
+  .faq-list { display: flex; flex-direction: column; }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+  .faq-item:first-child { border-top: 1px solid var(--border); }
+
+  .faq-q {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 20px 0; cursor: pointer;
+    font-size: 15px; font-weight: 700; color: var(--fg); line-height: 1.4;
+    list-style: none;
+    user-select: none;
+  }
+  .faq-q::-webkit-details-marker { display: none; }
+
+  .faq-icon {
+    font-size: 20px; font-weight: 400; color: var(--subtle);
+    flex-shrink: 0; transition: transform .25s cubic-bezier(0.16,1,0.3,1), color .2s;
+    line-height: 1;
+  }
+
+  details[open] .faq-icon {
+    transform: rotate(45deg);
+    color: var(--accent);
+  }
+  details[open] .faq-q { color: var(--accent); }
+
+  .faq-a {
+    padding: 0 0 20px;
+    font-size: 14.5px; color: var(--muted); line-height: 1.75;
+    max-width: 680px;
+  }
+
+  @media (max-width: 768px) {
+    .faq { padding: 60px 20px; }
+    .faq-inner { grid-template-columns: 1fr; gap: 32px; }
+  }
+</style>

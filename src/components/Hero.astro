@@ -1,0 +1,238 @@
+---
+---
+
+<!-- Hero copy -->
+<div class="hero-copy">
+  <div class="badge">
+    <span class="badge-dot"></span>
+    Now in beta · 200+ founders
+  </div>
+  <h1 class="hero-h1">Your outreach.<br /><em>Automated.</em></h1>
+  <p class="hero-sub">
+    Find warm leads, draft personalised messages, track every reply.
+    Everything in one place — nothing stitched together.
+  </p>
+  <div class="hero-actions">
+    <a href="https://app.nextreach.io/signup" class="btn-lg">Start for free →</a>
+    <a href="#how-it-works" class="btn-ghost">See how it works</a>
+  </div>
+  <p class="hero-trust">No credit card · Free forever plan</p>
+</div>
+
+<!-- Screenshot stage -->
+<div class="ss-stage">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="ss-glow"></div>
+  <div class="ss-frame">
+    <div class="ss-chrome">
+      <div class="ss-dots">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="ss-url">app.nextreach.io/mailbridge</div>
+    </div>
+    <img
+      src="/app-dashboard.png"
+      alt="nextreach dashboard — pipeline, campaigns, analytics"
+      class="ss-img"
+      loading="eager"
+      decoding="async"
+    />
+  </div>
+</div>
+
+<!-- Proof bar -->
+<div class="proof-bar">
+  <div class="pb-stat">
+    <div class="pb-num">200<em>+</em></div>
+    <div class="pb-label">Founders in beta</div>
+  </div>
+  <div class="pb-sep"></div>
+  <div class="pb-stat">
+    <div class="pb-num"><em>3×</em></div>
+    <div class="pb-label">More replies on average</div>
+  </div>
+  <div class="pb-sep"></div>
+  <div class="pb-stat">
+    <div class="pb-num">6<em>h</em></div>
+    <div class="pb-label">Saved per week</div>
+  </div>
+  <div class="pb-sep"></div>
+  <div class="pb-stat">
+    <div class="pb-num">98<em>%</em></div>
+    <div class="pb-label">AI draft approval rate</div>
+  </div>
+</div>
+
+<style>
+  .ss-stage {
+    position: relative;
+    max-width: 1200px;
+    margin: 80px auto 0;
+    padding: 56px 80px 0;
+    height: 676px; /* 676 - 56 padding = 620px visible frame — same as before */
+    overflow: hidden;
+    animation: riseUp .7s ease-out .3s both;
+  }
+
+  #hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .ss-glow {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 62%;
+    height: 260px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(22,163,74,.18) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .ss-frame {
+    position: relative;
+    z-index: 2;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid rgba(0,0,0,.09);
+    border-bottom: none;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,.04),
+      0 4px 16px rgba(0,0,0,.06),
+      0 20px 60px rgba(0,0,0,.1);
+  }
+
+  .ss-chrome {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #F5F5F5;
+    border-bottom: 1px solid rgba(0,0,0,.08);
+    padding: 0 14px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+
+  .ss-dots { display: flex; gap: 6px; flex-shrink: 0; }
+  .ss-dots span { width: 10px; height: 10px; border-radius: 50%; background: #D1D1D1; }
+  .ss-dots span:nth-child(1) { background: #FF5F57; }
+  .ss-dots span:nth-child(2) { background: #FFBD2E; }
+  .ss-dots span:nth-child(3) { background: #28C840; }
+
+  .ss-url {
+    flex: 1;
+    background: #E8E8E8;
+    border-radius: 5px;
+    height: 22px;
+    line-height: 22px;
+    text-align: center;
+    font-size: 11px;
+    color: #888;
+    font-family: -apple-system, sans-serif;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .ss-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: -webkit-optimize-contrast;
+  }
+
+  @media (max-width: 768px) {
+    .ss-stage {
+      margin: 36px auto 0;
+      padding: 0 16px;
+      height: 220px;
+    }
+    #hero-canvas { display: none; }
+    .ss-glow     { display: none; }
+  }
+</style>
+
+<script>
+  // Dot grid config
+  const SPACING = 14;   // gap between dot centres
+  const R = 2;          // dot radius in px
+  const PADX = 80;      // must match CSS padding-left/right
+  const PADY = 56;      // must match CSS padding-top
+  const MAX_ALPHA = 0.65;
+
+  function ease(t: number) {
+    // smooth-step so the fade-in from the frame edge feels organic
+    return t * t * (3 - 2 * t);
+  }
+
+  function drawDots(canvas: HTMLCanvasElement) {
+    const stage = canvas.parentElement as HTMLElement;
+    const W = stage.offsetWidth;
+    const H = stage.offsetHeight;
+    canvas.width = W;
+    canvas.height = H;
+
+    const ctx = canvas.getContext('2d')!;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#16A34A';
+
+    // Frame rectangle (content behind this is covered by the screenshot)
+    const fx0 = PADX;
+    const fx1 = W - PADX;
+    const fy0 = PADY;
+
+    // Hexagonal packing: offset every other row by half a column
+    const rowH = SPACING * Math.sqrt(3) / 2;
+
+    let row = 0;
+    for (let y = SPACING / 2; y < H; y += rowH, row++) {
+      const xOff = (row % 2) * (SPACING / 2);
+      for (let x = xOff + SPACING / 2; x < W; x += SPACING) {
+
+        // Skip dots inside the frame
+        if (x > fx0 && x < fx1 && y > fy0) continue;
+
+        // Distance to nearest frame boundary
+        const dx = x < fx0 ? fx0 - x : x > fx1 ? x - fx1 : 0;
+        const dy = y < fy0 ? fy0 - y : 0;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        // Fade in over the first 30px away from the frame
+        const reach = 30;
+        const t = Math.min(1, dist / reach);
+        let alpha = ease(t) * MAX_ALPHA;
+
+        // Soft fade at the outer stage edges so nothing looks clipped
+        const edgeDist = Math.min(x, W - x, y, 40);
+        alpha *= Math.min(1, edgeDist / 24);
+
+        if (alpha < 0.005) continue;
+
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.arc(x, y, R, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    ctx.globalAlpha = 1;
+  }
+
+  const canvas = document.getElementById('hero-canvas') as HTMLCanvasElement;
+  if (canvas) {
+    drawPixels(canvas);
+
+    let raf: number;
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => drawPixels(canvas));
+    });
+  }
+
+  function drawPixels(c: HTMLCanvasElement) { drawDots(c); }
+</script>
