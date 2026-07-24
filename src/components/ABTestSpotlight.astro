@@ -1,0 +1,118 @@
+---
+---
+
+<section class="ab-spotlight" id="ab-testing">
+  <div class="ab-inner">
+
+    <div class="ab-copy reveal">
+      <div class="ab-pill">🧪 Built-in A/B testing</div>
+      <h2 class="ab-h2">Stop guessing.<br /><em>Let the data decide.</em></h2>
+      <p class="ab-body">
+        Run two versions of any sequence — subject lines, send times, even the whole
+        message angle. nextreach splits your leads automatically and tracks opens,
+        replies, and conversions per variant, so you know exactly which one wins.
+      </p>
+      <a href="#" class="ab-cta">See A/B testing →</a>
+    </div>
+
+    <div class="ab-visual reveal rd2">
+      <div class="ab-viz-wrap">
+        <svg class="ab-svg" viewBox="0 0 440 380" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M40,190 C170,190 170,90 380,90" class="ab-path ab-path-a" />
+          <path d="M40,190 C170,190 170,290 380,290" class="ab-path ab-path-b" />
+          <circle cx="40" cy="190" r="6" class="ab-node-start" />
+          <circle r="3.5" class="ab-flow-dot">
+            <animateMotion dur="2.6s" repeatCount="indefinite" path="M40,190 C170,190 170,90 380,90" />
+          </circle>
+          <circle r="3.5" class="ab-flow-dot">
+            <animateMotion dur="2.6s" repeatCount="indefinite" path="M40,190 C170,190 170,290 380,290" begin="0.4s" />
+          </circle>
+        </svg>
+
+        <div class="ab-source-label">
+          <div class="ab-source-num">200</div>
+          <div class="ab-source-text">leads<br />sequenced</div>
+        </div>
+
+        <div class="ab-branch-card ab-branch-a">
+          <div class="ab-bc-top">
+            <span class="ab-bc-tag">Variant A</span>
+          </div>
+          <div class="ab-bc-subject">"Quick question about Folio"</div>
+          <div class="ab-bc-stat">24% <span>opens</span></div>
+        </div>
+
+        <div class="ab-branch-card ab-branch-b ab-winner">
+          <div class="ab-bc-top">
+            <span class="ab-bc-tag">Variant B</span>
+            <span class="ab-winner-badge">✓ Winner</span>
+          </div>
+          <div class="ab-bc-subject">"Marcus, saw Folio's raise 🎉"</div>
+          <div class="ab-bc-stat">41% <span>opens</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .ab-spotlight { padding: 100px 48px; background: var(--bg); border-top: 1px solid var(--border); }
+  .ab-inner { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+
+  .ab-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--al); color: var(--accent); font-size: 11.5px; font-weight: 700; padding: 5px 14px; border-radius: 100px; margin-bottom: 28px; }
+  .ab-h2 { font-size: clamp(30px, 3.2vw, 46px); font-weight: 900; letter-spacing: -2px; line-height: 1.08; color: var(--fg); }
+  .ab-h2 em { color: var(--accent); font-style: normal; }
+  .ab-body { margin-top: 20px; font-size: 16px; color: var(--muted); line-height: 1.7; max-width: 440px; }
+  .ab-cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 32px; font-size: 14px; font-weight: 800; color: #fff; background: var(--accent); text-decoration: none; padding: 12px 24px; border-radius: 100px; transition: transform .15s, opacity .15s; }
+  .ab-cta:hover { transform: translateY(-1px); opacity: .9; }
+
+  .ab-visual { position: relative; min-height: 380px; }
+
+  .ab-bc-tag { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
+  .ab-winner-badge { font-size: 10px; font-weight: 700; color: var(--green); background: #DCFCE7; padding: 3px 8px; border-radius: 100px; }
+  .ab-bc-subject { font-size: 13px; font-weight: 700; color: var(--fg); margin: 6px 0 8px; line-height: 1.3; }
+
+  .ab-viz-wrap {
+    position: relative;
+    min-height: 380px;
+    background: linear-gradient(135deg,#F0FDF4,#DCFCE7 40%,#BBF7D0);
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .ab-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ab-path { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+  .ab-path-a { opacity: .28; }
+  .ab-path-b { opacity: .55; stroke-width: 2.5; }
+  .ab-node-start { fill: var(--fg); }
+  .ab-flow-dot { fill: #fff; filter: drop-shadow(0 0 3px rgba(22,163,74,.6)); }
+
+  .ab-source-label {
+    position: absolute; left: 6%; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; align-items: center;
+    background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 12px;
+    padding: 10px 12px; box-shadow: 0 4px 16px rgba(0,0,0,.08);
+  }
+  .ab-source-num { font-size: 18px; font-weight: 900; color: var(--fg); letter-spacing: -.5px; }
+  .ab-source-text { font-size: 9.5px; color: var(--muted); text-align: center; line-height: 1.2; margin-top: 2px; }
+
+  .ab-branch-card {
+    position: absolute; right: 4%; width: 200px;
+    background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 14px;
+    padding: 14px; box-shadow: 0 4px 16px rgba(0,0,0,.08);
+  }
+  .ab-branch-a { top: 12%; }
+  .ab-branch-b { bottom: 12%; }
+  .ab-branch-b.ab-winner { border-color: rgba(22,163,74,.35); box-shadow: 0 4px 20px rgba(22,163,74,.18), 0 0 0 3px rgba(22,163,74,.08); }
+  .ab-bc-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .ab-bc-stat { font-size: 20px; font-weight: 900; color: var(--fg); letter-spacing: -.5px; }
+  .ab-bc-stat span { font-size: 11px; font-weight: 500; color: var(--muted); }
+
+  @media (max-width: 768px) {
+    .ab-spotlight { padding: 60px 20px; }
+    .ab-inner { grid-template-columns: 1fr; gap: 40px; }
+    .ab-body { max-width: 100%; }
+    .ab-visual, .ab-viz-wrap { min-height: 300px; }
+    .ab-branch-card { width: 150px; padding: 10px; }
+  }
+</style>
