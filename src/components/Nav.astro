@@ -1,4 +1,6 @@
 ---
+import LogoMark from './LogoMark.astro';
+
 const links = [
   { label: 'Products',     href: '/#capabilities' },
   { label: 'How it works', href: '/#how-it-works' },
@@ -8,7 +10,7 @@ const links = [
 ---
 
 <nav id="site-nav">
-  <a href="/" class="wordmark">next<em>reach</em></a>
+  <a href="/" class="wordmark"><LogoMark size="18px" color="#16A34A" /><span>next<em>reach</em></span></a>
 
   <div class="nav-links">
     {links.map(l => <a href={l.href} class="nav-pill">{l.label}</a>)}
@@ -57,33 +59,12 @@ const links = [
     border: 1px solid rgba(0,0,0,0.09);
     backdrop-filter: blur(20px);
     box-shadow: 0 2px 20px rgba(0,0,0,0.08);
-
-    transition:
-      top       .45s cubic-bezier(0.16,1,0.3,1),
-      left      .45s cubic-bezier(0.16,1,0.3,1),
-      width     .45s cubic-bezier(0.16,1,0.3,1),
-      transform .45s cubic-bezier(0.16,1,0.3,1),
-      border-radius .4s cubic-bezier(0.16,1,0.3,1),
-      padding   .4s cubic-bezier(0.16,1,0.3,1),
-      box-shadow .4s,
-      border-color .4s;
-  }
-
-  #site-nav.is-scrolled {
-    top: 0;
-    left: 0;
-    width: 100%;
-    transform: translateX(0);
-    padding: 0 48px;
-    border-radius: 0;
-    border-color: transparent;
-    border-bottom-color: rgba(0,0,0,0.09);
-    box-shadow: 0 1px 0 rgba(0,0,0,0.05);
-    height: 58px;
-    background: rgba(255,255,255,0.95);
   }
 
   .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     font-size: 15px;
     font-weight: 800;
     letter-spacing: -0.4px;
@@ -262,14 +243,10 @@ const links = [
     #site-nav {
       padding: 8px 8px 8px 20px;
     }
-    #site-nav.is-scrolled {
-      padding: 0 20px;
-    }
   }
 </style>
 
 <script>
-  const nav      = document.getElementById('site-nav');
   const burger   = document.getElementById('nav-burger');
   const drawer   = document.getElementById('nav-drawer');
   const backdrop = document.getElementById('nav-backdrop');
@@ -300,12 +277,4 @@ const links = [
   drawer?.querySelectorAll('a').forEach(a => {
     a.addEventListener('click', closeDrawer);
   });
-
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 64) {
-      nav?.classList.add('is-scrolled');
-    } else {
-      nav?.classList.remove('is-scrolled');
-    }
-  }, { passive: true });
 </script>

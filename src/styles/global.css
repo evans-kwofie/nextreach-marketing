@@ -67,7 +67,7 @@ body {
 
 .hero-actions { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 32px; }
 
-.btn-lg { font-size: 15px; font-weight: 800; color: #fff; background: var(--fg); text-decoration: none; padding: 14px 28px; border-radius: 100px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.07); transition: opacity .15s, transform .1s; }
+.btn-lg { font-size: 15px; font-weight: 800; color: #fff; background: var(--accent); text-decoration: none; padding: 14px 28px; border-radius: 100px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.07); transition: opacity .15s, transform .1s; }
 .btn-lg:hover { opacity: .85; transform: translateY(-1px); }
 
 .btn-ghost { font-size: 14.5px; font-weight: 500; color: var(--muted); text-decoration: none; padding: 13px 20px; border-radius: 100px; border: 1.5px solid var(--border); transition: color .15s, border-color .15s; }
@@ -241,30 +241,6 @@ body {
 .replace-sub { margin-top: 20px; font-size: 14px; color: var(--muted); }
 
 /* ─────────────────────────────────────────────────────────
-   CTA
-───────────────────────────────────────────────────────── */
-.cta-section { padding: 100px 48px; text-align: center; background: var(--bg); border-top: 1px solid var(--border); }
-.cta-inner { max-width: 700px; margin: 0 auto; }
-.cta-h2 { font-size: clamp(36px,4.5vw,60px); font-weight: 900; letter-spacing: -2.5px; line-height: 1.05; color: var(--fg); }
-.cta-h2 em { color: var(--accent); font-style: normal; }
-.cta-sub { margin: 16px auto 0; font-size: 17px; color: var(--muted); line-height: 1.6; max-width: 480px; }
-.cta-actions { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 36px; }
-.btn-cta { font-size: 16px; font-weight: 900; color: #fff; background: var(--accent); text-decoration: none; padding: 16px 32px; border-radius: 100px; transition: transform .15s, opacity .15s; }
-.btn-cta:hover { transform: translateY(-2px); opacity: .88; }
-.cta-note { margin-top: 14px; font-size: 13px; color: var(--subtle); }
-
-/* ─────────────────────────────────────────────────────────
-   FOOTER
-───────────────────────────────────────────────────────── */
-.site-footer { padding: 32px 48px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
-.foot-brand { font-size: 14px; font-weight: 800; color: var(--fg); text-decoration: none; letter-spacing: -.3px; }
-.foot-brand em { color: var(--accent); font-style: normal; }
-.foot-links { display: flex; gap: 20px; }
-.foot-link { font-size: 13px; color: var(--subtle); text-decoration: none; transition: color .15s; }
-.foot-link:hover { color: var(--fg); }
-.foot-copy { font-size: 12px; color: var(--subtle); }
-
-/* ─────────────────────────────────────────────────────────
    RESPONSIVE — ≤768px
 ───────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
@@ -303,19 +279,4 @@ body {
   .replace { padding: 48px 20px; }
   .rt-tool { border-right: none; padding: 6px 12px; }
   .rt-equals { border-right: none; }
-
-  /* CTA */
-  .cta-section { padding: 60px 20px; }
-  .cta-actions { flex-direction: column; align-items: stretch; }
-  .btn-cta { text-align: center; display: block; }
-
-  /* Footer */
-  .site-footer {
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    text-align: center;
-    padding: 32px 20px;
-  }
-  .foot-links { flex-wrap: wrap; justify-content: center; gap: 12px 20px; }
 }

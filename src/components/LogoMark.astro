@@ -1,0 +1,19 @@
+---
+interface Props {
+  size?: string;
+  color?: string;
+  class?: string;
+}
+const { size = '20px', color = 'currentColor', class: className = '' } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 100 100"
+  width={size}
+  height={size}
+  class={className}
+  style={`color:${color}; flex-shrink:0;`}
+  aria-hidden="true"
+>
+  <path d="M50 50 L74 26 A34 34 0 1 0 74 74 Z" fill="currentColor" />
+</svg>
